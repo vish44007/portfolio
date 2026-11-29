@@ -1,96 +1,107 @@
+"use client";
+
+import CelestialPlanet from "./CelestialPlanet";
+
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100vh-5rem)] items-center justify-center overflow-hidden px-6 py-24">
-      <div className="relative z-10 mx-auto max-w-4xl text-center">
-        {/* Status Pill */}
-        <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-sky-400/30 bg-[#06153d]/70 px-4 py-2 text-xs sm:text-sm font-semibold text-sky-200 shadow-lg shadow-black/25 backdrop-blur-md">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-75"></span>
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-400"></span>
-          </span>
-          <span>Computer Science &amp; Engineering &bull; BIT</span>
-        </div>
+    <section className="relative flex min-h-[calc(100vh-5rem)] items-center justify-center overflow-hidden px-4 sm:px-6 py-16 sm:py-24 z-10">
+      <div className="mx-auto max-w-6xl w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Hero Typography & Actions (7 cols) */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            {/* Status Pill Badge */}
+            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--accent-gold)] shadow-xs backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-gold)] opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-gold)]"></span>
+              </span>
+              <span>Computer Science &amp; Engineering &bull; BIT</span>
+              <span className="text-[var(--text-muted)] text-[10px]">✦</span>
+            </div>
 
-        {/* Hero Title */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-md">
-          Hi, I&apos;m{" "}
-          <span className="bg-gradient-to-r from-white via-sky-200 to-sky-400 bg-clip-text text-transparent">
-            Vishwashree M
-          </span>
-        </h1>
+            {/* Celestial Journal Headline:
+                Large elegant serif paired with wide, light sans-serif */}
+            <div className="space-y-1">
+              <p className="font-sans-celestial text-xs sm:text-sm uppercase tracking-[0.25em] text-[var(--text-muted)] font-medium">
+                Celestial Journal &bull; Folio 2026
+              </p>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] font-serif-celestial text-[var(--text-primary)]">
+                Hi, I&apos;m{" "}
+                <span className="text-[var(--accent-gold)] italic font-normal">
+                  Vishwashree M
+                </span>
+              </h1>
+            </div>
 
-        {/* One-Line Intro */}
-        <p className="mx-auto mt-6 max-w-2xl text-xl sm:text-2xl font-bold text-sky-100 drop-shadow-sm">
-          CS student who loves building web apps
-        </p>
+            {/* Thin Divider Line matching reference */}
+            <div className="my-5 flex items-center justify-center lg:justify-start gap-3">
+              <div className="h-[1px] w-24 bg-[var(--border-subtle)]" />
+              <span className="text-[var(--accent-gold)] text-xs">✦</span>
+              <div className="h-[1px] w-12 bg-[var(--border-subtle)]" />
+              <span className="text-[10px] font-mono tracking-wider text-[var(--text-muted)]">
+                → 12.9716° N / 77.5946° E
+              </span>
+            </div>
 
-        {/* Supporting description */}
-        <p className="mx-auto mt-4 max-w-xl text-base text-slate-200 leading-relaxed font-normal">
-          Crafting responsive, clean, and intuitive web applications with modern
-          frontend frameworks and scalable software design.
-        </p>
+            {/* Requested Introduction Change */}
+            <p className="font-sans-celestial text-xl sm:text-2xl md:text-3xl font-light tracking-wide text-[var(--text-primary)]">
+              CS student exploring to discover her niche
+            </p>
 
-        {/* CTA Buttons */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#projects"
-            className="group relative inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-blue-600/30 transition-all duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
-          >
-            <span>View my work</span>
-            <svg
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </a>
+            {/* Supporting description */}
+            <p className="mt-4 max-w-xl text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed font-light mx-auto lg:mx-0">
+              Crafting responsive, clean, and intuitive web applications with modern
+              frontend frameworks and thoughtful software design.
+            </p>
 
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-2 rounded-xl border-2 border-white/30 bg-white/10 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-md shadow-md transition-all duration-200 hover:border-white hover:bg-white/25 hover:scale-105 active:scale-95"
-          >
-            <span>Contact me</span>
-            <svg
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M14 5l7 7m0 0l-7 7m7-7H3"
-              />
-            </svg>
-          </a>
-        </div>
+            {/* Outlined Pill Buttons with Arrows */}
+            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <a
+                href="#projects"
+                className="group relative inline-flex items-center gap-2.5 rounded-full border border-[var(--border-focus)] bg-[var(--card-bg)] px-7 py-3 text-sm font-semibold text-[var(--text-primary)] shadow-xs backdrop-blur-md transition-all duration-300 hover:bg-[var(--pill-hover-bg)] hover:text-[var(--pill-hover-text)] hover:shadow-md hover:scale-102 active:scale-98"
+              >
+                <span>View my work</span>
+                <span className="transition-transform duration-200 group-hover:translate-y-0.5">
+                  ↓
+                </span>
+              </a>
 
-        {/* Tech Highlights */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-semibold text-slate-200">
-          <span className="flex items-center gap-2 rounded-lg bg-black/25 px-3.5 py-1.5 border border-white/15 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-sky-400"></span>
-            React &amp; Next.js
-          </span>
-          <span className="flex items-center gap-2 rounded-lg bg-black/25 px-3.5 py-1.5 border border-white/15 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-blue-400"></span>
-            TypeScript
-          </span>
-          <span className="flex items-center gap-2 rounded-lg bg-black/25 px-3.5 py-1.5 border border-white/15 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-sky-300"></span>
-            Tailwind CSS
-          </span>
-          <span className="flex items-center gap-2 rounded-lg bg-black/25 px-3.5 py-1.5 border border-white/15 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
-            Python
-          </span>
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-transparent px-7 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-sm transition-all duration-300 hover:border-[var(--border-focus)] hover:bg-[var(--card-bg)] hover:scale-102 active:scale-98"
+              >
+                <span>Contact me</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+            </div>
+
+            {/* Tech Highlight Pills with delicate dots */}
+            <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-medium text-[var(--text-secondary)]">
+              <span className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-1.5 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]"></span>
+                React &amp; Next.js
+              </span>
+              <span className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-1.5 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#7FA8FF]"></span>
+                TypeScript
+              </span>
+              <span className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-1.5 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-celestial)]"></span>
+                Tailwind CSS
+              </span>
+              <span className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-1.5 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                Python
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Rotating Celestial Planet Line Art (5 cols) */}
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <CelestialPlanet className="transform hover:scale-105 transition-transform duration-500" />
+          </div>
         </div>
       </div>
     </section>

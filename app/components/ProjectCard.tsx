@@ -1,51 +1,57 @@
+"use client";
+
 export interface Project {
   title: string;
   description: string;
   tags: string[];
   githubUrl: string;
+  logId?: string;
 }
 
 interface ProjectCardProps {
   project: Project;
+  index: number;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, index }: ProjectCardProps) {
+  const logNumber = `LOG // 0${index + 1}`;
+
   return (
-    <article className="group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-[#05112e]/75 backdrop-blur-md p-6 sm:p-7 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:border-sky-400/80 hover:bg-[#091b45]/90 hover:shadow-2xl hover:shadow-sky-500/20">
+    <article className="group relative flex flex-col justify-between rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md p-6 sm:p-7 shadow-[var(--card-shadow)] transition-all duration-300 hover:-translate-y-2 hover:border-[var(--card-border-hover)] hover:bg-[var(--card-bg-hover)] hover:shadow-2xl">
       <div>
-        {/* Top Folder Icon */}
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300 group-hover:bg-sky-400 group-hover:text-slate-900 group-hover:scale-105 transition-all duration-200">
-          <svg
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.8}
-              d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"
-            />
-          </svg>
+        {/* Header: Celestial Log Indicator & Folder Icon */}
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-[11px] font-bold tracking-widest text-[var(--accent-gold)] uppercase">
+            {project.logId || logNumber}
+          </span>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] text-[var(--accent-gold)] transition-transform duration-200 group-hover:scale-110">
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.8}
+                d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"
+              />
+            </svg>
+          </div>
         </div>
 
-        {/* Title */}
-        <h3 className="mt-5 text-xl font-bold tracking-tight text-white transition-colors group-hover:text-sky-300">
+        {/* Project Title */}
+        <h3 className="mt-4 font-serif-celestial text-2xl font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-gold)]">
           {project.title}
         </h3>
 
         {/* Description */}
-        <p className="mt-2.5 text-sm text-slate-300 leading-relaxed font-normal">
+        <p className="mt-2.5 text-sm text-[var(--text-secondary)] leading-relaxed font-light">
           {project.description}
         </p>
 
-        {/* Tech Stack Chips */}
+        {/* Tech Stack Chips as outlined pills */}
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md border border-sky-400/20 bg-sky-950/40 px-2.5 py-1 text-xs font-semibold text-sky-200 shadow-xs"
+              className="rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] shadow-2xs"
             >
               {tag}
             </span>
@@ -53,16 +59,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
 
-      {/* GitHub Link */}
-      <div className="mt-8 border-t border-white/10 pt-4">
+      {/* GitHub Link as Outlined Pill Button with Arrow */}
+      <div className="mt-8 border-t border-[var(--border-subtle)] pt-4">
         <a
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-bold text-sky-300 transition-all duration-200 hover:text-white hover:gap-2.5"
+          className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-border)] bg-[var(--pill-bg)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition-all duration-200 hover:bg-[var(--pill-hover-bg)] hover:text-[var(--pill-hover-text)] hover:gap-2.5"
         >
-          {/* GitHub SVG Icon */}
-          <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+          {/* GitHub SVG */}
+          <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
             <path
               fillRule="evenodd"
               clipRule="evenodd"
@@ -70,19 +76,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             />
           </svg>
           <span>View on GitHub</span>
-          <svg
-            className="h-3.5 w-3.5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M14 5l7 7m0 0l-7 7m7-7H3"
-            />
-          </svg>
+          <span>↗</span>
         </a>
       </div>
     </article>

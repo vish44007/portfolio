@@ -1,29 +1,216 @@
 @import "tailwindcss";
 
+@layer base {
+  :root {
+    /* ----------------------------------------------------
+       LIGHT MODE (Celestial Journal / Lavender - Dusty Pink)
+       ---------------------------------------------------- */
+    --bg-primary: #C8B0EC;
+    --bg-secondary: #E0B4C0;
+    --text-primary: #1E1650;
+    --text-secondary: #382C75;
+    --text-muted: #5B4E94;
+    --accent-gold: #D49D28;
+    --accent-celestial: #6250B8;
+    --border-subtle: rgba(30, 22, 80, 0.18);
+    --border-focus: #1E1650;
+    --card-bg: rgba(255, 255, 255, 0.68);
+    --card-bg-hover: rgba(255, 255, 255, 0.88);
+    --card-border: rgba(30, 22, 80, 0.16);
+    --card-border-hover: rgba(30, 22, 80, 0.38);
+    --card-shadow: 0 14px 36px rgba(30, 22, 80, 0.1);
+    --nav-bg: rgba(235, 224, 245, 0.8);
+    --nav-border: rgba(30, 22, 80, 0.12);
+    --input-bg: rgba(255, 255, 255, 0.75);
+    --input-border: rgba(30, 22, 80, 0.22);
+    --pill-bg: transparent;
+    --pill-border: rgba(30, 22, 80, 0.38);
+    --pill-text: #1E1650;
+    --pill-hover-bg: #1E1650;
+    --pill-hover-text: #FAF8F5;
+
+    /* Sticky Notes - Always cream/blush beige with dark brown text */
+    --note-cream: #FCF9F1;
+    --note-blush: #FBF2EA;
+    --note-text: #362215;
+    --note-text-secondary: #573C29;
+    --note-text-muted: #7A5B44;
+    --note-ruled-line: rgba(185, 142, 110, 0.32);
+    --note-grid-line: rgba(185, 142, 110, 0.24);
+    --note-dot: rgba(150, 108, 80, 0.35);
+  }
+
+  .dark {
+    /* ----------------------------------------------------
+       DARK MODE (Stardust Celestial Night)
+       ---------------------------------------------------- */
+    --bg-primary: #05060A;
+    --bg-secondary: #0B0D16;
+    --text-primary: #FAF7F0;
+    --text-secondary: #D6CFBF;
+    --text-muted: #9E9786;
+    --accent-gold: #E6B84C;
+    --accent-celestial: #7FA8FF;
+    --border-subtle: rgba(230, 184, 76, 0.22);
+    --border-focus: #E6B84C;
+    --card-bg: rgba(12, 15, 26, 0.74);
+    --card-bg-hover: rgba(18, 24, 42, 0.9);
+    --card-border: rgba(230, 184, 76, 0.24);
+    --card-border-hover: rgba(230, 184, 76, 0.65);
+    --card-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 24px rgba(230, 184, 76, 0.08);
+    --nav-bg: rgba(6, 8, 15, 0.84);
+    --nav-border: rgba(230, 184, 76, 0.2);
+    --input-bg: rgba(14, 18, 32, 0.8);
+    --input-border: rgba(230, 184, 76, 0.28);
+    --pill-bg: transparent;
+    --pill-border: rgba(230, 184, 76, 0.45);
+    --pill-text: #FAF7F0;
+    --pill-hover-bg: #E6B84C;
+    --pill-hover-text: #07070A;
+
+    /* Sticky Notes - Stays warm paper cream & blush beige with dark brown text */
+    --note-cream: #FCF9F1;
+    --note-blush: #FBF2EA;
+    --note-text: #362215;
+    --note-text-secondary: #573C29;
+    --note-text-muted: #7A5B44;
+    --note-ruled-line: rgba(185, 142, 110, 0.32);
+    --note-grid-line: rgba(185, 142, 110, 0.24);
+    --note-dot: rgba(150, 108, 80, 0.35);
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: color 0.5s ease, background-color 0.5s ease;
 }
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 50%, #1e3a8a 0%, #172554 25%, #0c1a3d 45%, #060e24 65%, #020408 82%, #000000 100%) fixed;
-  color: #f8fafc;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: var(--text-primary);
+  background-color: transparent;
   overflow-x: hidden;
+  position: relative;
+  transition: color 0.5s ease;
 }
 
-/* Custom scrollbar */
+/* Custom Typography Utilities */
+.font-handwritten {
+  font-family: 'Caveat', 'Patrick Hand', 'Segoe Print', cursive, sans-serif;
+}
+
+.font-serif-celestial {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Didot, Georgia, serif;
+}
+
+.font-sans-celestial {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Celestial Keyframe Animations */
+@keyframes spinCelestial {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-celestial {
+  animation: spinCelestial 90s linear infinite;
+}
+
+@keyframes twinkleGold {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-twinkle-gold {
+  animation: twinkleGold ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+/* Ruled paper background with pixel-perfect lines */
+.ruled-paper-pattern {
+  background-color: var(--note-cream);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--note-ruled-line) 31px,
+    var(--note-ruled-line) 32px
+  );
+  background-size: 100% 32px;
+}
+
+/* Grid paper background */
+.grid-paper-pattern {
+  background-color: var(--note-cream);
+  background-image:
+    linear-gradient(to right, var(--note-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--note-grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Dot grid paper background */
+.dot-paper-pattern {
+  background-color: var(--note-blush);
+  background-image: radial-gradient(
+    circle,
+    var(--note-dot) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 18px 18px;
+}
+
+/* Sticky note card interaction */
+.sticky-note-card {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  box-shadow:
+    0 12px 28px -6px rgba(45, 26, 14, 0.16),
+    0 4px 12px -2px rgba(45, 26, 14, 0.08);
+}
+
+.sticky-note-card:hover {
+  transform: rotate(0deg) translateY(-10px) scale(1.02) !important;
+  box-shadow:
+    0 24px 48px -10px rgba(45, 26, 14, 0.28),
+    0 8px 20px -4px rgba(45, 26, 14, 0.14) !important;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #020614;
+  background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--border-subtle);
   border-radius: 6px;
-  border: 2px solid #020614;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffffff;
+  background: var(--accent-gold);
 }

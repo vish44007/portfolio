@@ -34,20 +34,24 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 px-6 py-20">
+    <section id="contact" className="relative scroll-mt-24 px-4 sm:px-6 py-20 z-10">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="mb-14 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-sky-300">
-            Let&apos;s Connect
-          </p>
-          <h2 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[var(--accent-gold)] shadow-xs backdrop-blur-md">
+            <span>✦</span>
+            <span>Celestial Correspondence</span>
+            <span>✦</span>
+          </div>
+
+          <h2 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight font-serif-celestial drop-shadow-sm">
             Get In Touch
           </h2>
-          <div className="mx-auto mt-3 h-1.5 w-16 rounded-full bg-gradient-to-r from-blue-400 to-sky-300"></div>
-          <p className="mx-auto mt-4 max-w-md text-sm text-slate-300">
-            Have a question, opportunity, or want to collaborate on a project?
-            Drop me a line below!
+
+          <div className="mx-auto mt-3 h-0.5 w-20 rounded-full bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent" />
+
+          <p className="mx-auto mt-3 max-w-md text-sm sm:text-base text-[var(--text-secondary)] font-light">
+            Have a project, opportunity, or collaboration in mind? Write a dispatch below or connect directly.
           </p>
         </div>
 
@@ -55,15 +59,10 @@ export default function Contact() {
           {/* Left: Contact Info & Socials */}
           <div className="md:col-span-5 space-y-6">
             {/* Direct Email Card */}
-            <div className="rounded-2xl border border-white/15 bg-[#05112e]/75 backdrop-blur-md p-6 shadow-xl transition-all duration-300 hover:border-sky-400/60">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300">
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+            <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md p-6 shadow-[var(--card-shadow)] transition-all duration-300 hover:border-[var(--card-border-hover)]">
+              <h3 className="text-base font-bold font-serif-celestial text-[var(--text-primary)] flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] text-[var(--accent-gold)]">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -72,49 +71,35 @@ export default function Contact() {
                     />
                   </svg>
                 </span>
-                Direct Email
+                Direct Email Dispatch
               </h3>
-              <p className="mt-2 text-xs text-slate-300">
-                Click to copy or reach me directly:
+              <p className="mt-2 text-xs text-[var(--text-secondary)] font-light">
+                Click to copy or reach me directly anytime:
               </p>
 
               <div className="mt-4 flex flex-col gap-2.5">
                 <a
                   href={`mailto:${emailAddress}`}
-                  className="truncate text-sm font-bold text-sky-300 hover:text-white transition-colors"
+                  className="truncate text-sm font-bold text-[var(--accent-gold)] hover:underline transition-colors"
                 >
                   {emailAddress}
                 </a>
+
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-all hover:border-sky-400 hover:bg-sky-500/20 active:scale-95"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition-all hover:border-[var(--accent-gold)] hover:bg-[var(--card-bg-hover)] active:scale-95"
                 >
                   {copiedEmail ? (
                     <>
-                      <svg
-                        className="h-3.5 w-3.5 text-emerald-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
+                      <svg className="h-3.5 w-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      <span className="text-emerald-400">Copied to clipboard</span>
+                      <span className="text-emerald-500 font-bold">Copied to clipboard</span>
                     </>
                   ) : (
                     <>
-                      <svg
-                        className="h-3.5 w-3.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
+                      <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -130,9 +115,11 @@ export default function Contact() {
             </div>
 
             {/* Socials Card */}
-            <div className="rounded-2xl border border-white/15 bg-[#05112e]/75 backdrop-blur-md p-6 shadow-xl transition-all duration-300 hover:border-sky-400/60">
-              <h3 className="text-base font-bold text-white">Social Profiles</h3>
-              <p className="mt-1 text-xs text-slate-300">
+            <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md p-6 shadow-[var(--card-shadow)] transition-all duration-300 hover:border-[var(--card-border-hover)]">
+              <h3 className="text-base font-bold font-serif-celestial text-[var(--text-primary)]">
+                Constellation Channels
+              </h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)] font-light">
                 Explore my repositories and professional profile:
               </p>
 
@@ -142,14 +129,11 @@ export default function Contact() {
                   href="https://github.com/vishwashreem"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-white/15 bg-white/5 p-3 transition-all duration-200 hover:border-sky-400 hover:bg-white/10"
+                  className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--card-bg)] p-3 transition-all duration-200 hover:border-[var(--accent-gold)] hover:bg-[var(--card-bg-hover)]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-black/40 text-slate-300 group-hover:text-white transition-colors">
-                      <svg
-                        className="h-4 w-4 fill-current"
-                        viewBox="0 0 24 24"
-                      >
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] group-hover:text-[var(--accent-gold)] transition-colors">
+                      <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
                         <path
                           fillRule="evenodd"
                           clipRule="evenodd"
@@ -158,15 +142,15 @@ export default function Contact() {
                       </svg>
                     </div>
                     <div>
-                      <span className="block text-sm font-bold text-white group-hover:text-sky-300">
+                      <span className="block text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-gold)]">
                         GitHub
                       </span>
-                      <span className="block text-xs text-slate-300 font-medium">
+                      <span className="block text-xs text-[var(--text-muted)] font-mono">
                         @vishwashreem
                       </span>
                     </div>
                   </div>
-                  <span className="text-slate-400 group-hover:text-sky-300 transition-colors">
+                  <span className="text-[var(--text-muted)] group-hover:text-[var(--accent-gold)] transition-colors">
                     ↗
                   </span>
                 </a>
@@ -176,27 +160,24 @@ export default function Contact() {
                   href="https://linkedin.com/in/vishwashreem"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-white/15 bg-white/5 p-3 transition-all duration-200 hover:border-sky-400 hover:bg-white/10"
+                  className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--card-bg)] p-3 transition-all duration-200 hover:border-[var(--accent-gold)] hover:bg-[var(--card-bg-hover)]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/30 text-sky-300 group-hover:text-white transition-colors">
-                      <svg
-                        className="h-4 w-4 fill-current"
-                        viewBox="0 0 24 24"
-                      >
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] group-hover:text-[var(--accent-gold)] transition-colors">
+                      <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
                         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.37 9.74v-8.37H5.09v8.37h2.74z" />
                       </svg>
                     </div>
                     <div>
-                      <span className="block text-sm font-bold text-white group-hover:text-sky-300">
+                      <span className="block text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-gold)]">
                         LinkedIn
                       </span>
-                      <span className="block text-xs text-slate-300 font-medium">
+                      <span className="block text-xs text-[var(--text-muted)] font-mono">
                         Vishwashree M
                       </span>
                     </div>
                   </div>
-                  <span className="text-slate-400 group-hover:text-sky-300 transition-colors">
+                  <span className="text-[var(--text-muted)] group-hover:text-[var(--accent-gold)] transition-colors">
                     ↗
                   </span>
                 </a>
@@ -206,40 +187,29 @@ export default function Contact() {
 
           {/* Right: Contact Form */}
           <div className="md:col-span-7">
-            <div className="rounded-2xl border border-white/15 bg-[#05112e]/75 backdrop-blur-md p-7 sm:p-8 shadow-xl">
-              <h3 className="text-xl font-bold text-white">Send a Message</h3>
-              <p className="mt-1 text-sm text-slate-300 font-medium">
-                Leave your information and message below:
+            <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md p-6 sm:p-8 shadow-[var(--card-shadow)]">
+              <h3 className="text-xl font-bold font-serif-celestial text-[var(--text-primary)]">
+                Send a Dispatch
+              </h3>
+              <p className="mt-1 text-sm text-[var(--text-secondary)] font-light">
+                Leave your details and message in the journal below:
               </p>
 
               {isSubmitted && (
-                <div className="mt-4 rounded-xl border border-emerald-400/40 bg-emerald-950/60 p-4 text-emerald-200 text-sm flex items-center gap-3 backdrop-blur-sm">
-                  <svg
-                    className="h-5 w-5 text-emerald-400 flex-shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
+                <div className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-600 dark:text-emerald-400 text-sm flex items-center gap-3 backdrop-blur-sm animate-in fade-in">
+                  <svg className="h-5 w-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <span className="font-semibold">
-                    Thank you! Your message has been sent successfully. I will get back to you soon!
+                    Thank you! Your dispatch has been recorded. I will get back to you shortly!
                   </span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1"
-                  >
-                    Name
+                  <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                    Your Name
                   </label>
                   <input
                     id="name"
@@ -247,20 +217,15 @@ export default function Contact() {
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    placeholder="Your name"
-                    className="w-full rounded-xl border border-white/20 bg-black/30 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all duration-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20"
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Ada Lovelace"
+                    className="w-full rounded-xl border border-[var(--input-border)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-all duration-200 focus:border-[var(--accent-gold)] focus:ring-2 focus:ring-[var(--accent-gold)]/20"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1"
-                  >
-                    Email
+                  <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                    Email Address
                   </label>
                   <input
                     id="email"
@@ -268,20 +233,15 @@ export default function Contact() {
                     type="email"
                     required
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    placeholder="your.email@example.com"
-                    className="w-full rounded-xl border border-white/20 bg-black/30 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all duration-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20"
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="ada@example.com"
+                    className="w-full rounded-xl border border-[var(--input-border)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-all duration-200 focus:border-[var(--accent-gold)] focus:ring-2 focus:ring-[var(--accent-gold)]/20"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1"
-                  >
-                    Message
+                  <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                    Message Note
                   </label>
                   <textarea
                     id="message"
@@ -289,32 +249,18 @@ export default function Contact() {
                     rows={4}
                     required
                     value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about your project, idea, or role..."
-                    className="w-full rounded-xl border border-white/20 bg-black/30 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all duration-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none"
+                    className="w-full rounded-xl border border-[var(--input-border)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-all duration-200 focus:border-[var(--accent-gold)] focus:ring-2 focus:ring-[var(--accent-gold)]/20 resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all duration-200 hover:brightness-110 hover:scale-[1.01] active:scale-95"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-focus)] bg-[var(--pill-hover-bg)] text-[var(--pill-hover-text)] px-6 py-3.5 text-sm font-bold shadow-md transition-all duration-200 hover:opacity-90 hover:scale-[1.01] active:scale-95"
                 >
-                  <span>Send Message</span>
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    />
-                  </svg>
+                  <span>Send Dispatch</span>
+                  <span>→</span>
                 </button>
               </form>
             </div>
